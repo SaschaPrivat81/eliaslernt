@@ -1,0 +1,10 @@
+{
+  "name": "vera-tts-server",
+  "version": "1.0.0",
+  "description": "ElevenLabs TTS Proxy für Elias' VERA Vorbereitung",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+   ______                            __
+  / ____/___  ____ ___  ____  __  __/ /____  _____
+ / /   / __ \/ __ `__ \/ __ \/ / / / __/ _ \/ ___/
+/ /___/ /_/ / / / / / / /_/ / /_/ / /_/  __/ /
+\____/\____/_/ /_/ /_/ .___/\__,_/\__/\___/_/
+                    /_/
+        Created with Perplexity Computer
+        https://www.perplexity.ai/computer
+-->
+<!-- Perplexity Computer Attribution -->
+<meta name="generator" content="Perplexity Computer">
+<meta name="author" content="Perplexity Computer">
+<meta property="og:see_also" content="https://www.perplexity.ai/computer">
+<link rel="author" href="https://www.perplexity.ai/computer">
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elias' VERA Vorbereitung</title>
+  <meta name="description" content="Elias' persönliche VERA 3 Vorbereitung – Deutsch und Mathematik.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="VERA">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="theme-color" content="#1a7bc8">
+
+  <style>
+    /* ===== CATEGORY VIEW STYLES ===== */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+    .category-card {
+      background: var(--color-card);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .category-card:hover, .category-card:focus {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+      outline: none;
+    }
+    .category-card.deutsch-cat { border-color: var(--color-primary); }
+    .category-card.deutsch-cat:hover { box-shadow: 0 8px 24px rgba(26,123,200,0.25); }
+    .category-card.mathe-cat { border-color: var(--color-accent); }
+    .category-card.mathe-cat:hover { box-shadow: 0 8px 24px rgba(245,166,35,0.3); }
+    .category-card.all-card { border-style: dashed; border-width: 2.5px; }
+    .category-card.deutsch-cat.all-card { border-color: var(--color-primary); background: linear-gradient(135deg, color-mix(in oklch, var(--color-primary) 8%, var(--color-card)), var(--color-card)); }
+    .category-card.mathe-cat.all-card { border-color: var(--color-accent); background: linear-gradient(135deg, color-mix(in oklch, var(--color-accent) 8%, var(--color-card)), var(--color-card)); }
+    .cat-icon { font-size: 2rem; margin-bottom: var(--space-2); display: block; }
+    .cat-title { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; margin-bottom: var(--space-1); color: var(--color-text); }
+    .cat-desc { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-3); line-height: 1.5; }
+    .cat-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-tag { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px; background: var(--color-surface); color: var(--color-text-muted); }
+
+    /* ===== TEXT CONTEXT IN QUIZ ===== */
+    .question-context {
+      background: var(--color-surface);
+      border-left: 4px solid var(--color-primary);
+      border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      display: none;
+    }
+    .question-context.visible { display: block; }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-2);
+    }
+    .breadcrumb-sep { opacity: 0.4; }
+
+    /* ===== CATEGORY BADGE IN QUIZ ===== */
+    .quiz-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--color-surface);
+      color: var(--color-text-muted);
+    }
+
+    /* ===== LESE-VIEW: Text-Leseseite ===== */
+    #lese-view { display: none; }
+    .lese-container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding-block: var(--space-6) var(--space-10);
+    }
+    .lese-typ-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: color-mix(in oklch, var(--color-primary) 14%, var(--color-card));
+      color: var(--color-primary);
+      border-radius: 99px;
+      padding: 4px 12px;
+      margin-bottom: var(--space-3);
+    }
+    .lese-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-weight: 800;
+      color: var(--color-text);
+      margin-bottom: var(--space-5);
+      line-height: 1.2;
+    }
+    .lese-text-box {
+      background: var(--color-card);
+      border: 2px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 28px clamp(20px, 4vw, 36px);
+      font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+      line-height: 1.85;
+      color: var(--color-text);
+      white-space: pre-wrap;
+      margin-bottom: 24px;
+    }
+    .lese-fragen-info {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-5);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+    .lese-fragen-info strong { color: var(--color-text); }
+    .lese-start-btn {
+      display: block;
+      width: 100%;
+      padding: var(--space-4) var(--space-6);
+      background: var(--color-primary);
+      color: white;
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      font-weight: 700;
+      border: none;
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+      text-align: center;
+    }
+    .lese-start-btn:hover { background: var(--color-primary-dark, #1562a0); transform: translateY(-2px); }
+    .lese-start-btn:active { transform: translateY(0); }
+
+    /* ===== LESEN QUIZ: Split Layout ===== */
+    /* Activated when body has class lesen-mode */
+    body.lesen-mode #quiz-view .container {
+      max-width: 1200px;
+    }
+    /* Default: single column (non-lesen mode) */
+    .lesen-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: start;
+      margin-bottom: var(--space-6);
+    }
+    /* In lesen-mode: two columns */
+    body.lesen-mode .lesen-split {
+      grid-template-columns: 1fr 1fr;
+    }
+    .lesen-text-panel {
+      position: sticky;
+      top: 80px;
+      background: var(--color-card);
+      border: 2px solid color-mix(in oklch, var(--color-primary) 30%, var(--color-border));
+      border-radius: var(--radius-xl);
+      padding: var(--space-5) var(--space-6);
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      display: none; /* hidden by default, shown in lesen-mode */
+    }
+    body.lesen-mode .lesen-text-panel { display: block; }
+    .lesen-text-panel-title {
+      font-family: var(--font-display);
+      font-size: var(--text-base);
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-bottom: var(--space-1);
+    }
+    .lesen-text-panel-typ {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-4);
+    }
+    .lesen-text-panel-body {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      color: var(--color-text);
+      white-space: pre-wrap;
+    }
+    .lesen-question-panel { min-width: 0; }
+    /* Mobile: stack panels vertically */
+    @media (max-width: 700px) {
+      .lesen-split {
+        grid-template-columns: 1fr;
+      }
+      .lesen-text-panel {
+        position: relative;
+        top: auto;
+        max-height: 280px;
+      }
+    }
+    /* iPad portrait (768-820px): still two cols but smaller */
+    @media (min-width: 701px) and (max-width: 900px) {
+      .lesen-split {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+      }
+      .lesen-text-panel {
+        max-height: calc(100vh - 140px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container">
+    <div class="header-inner">
+      <a class="logo-link" href="#" onclick="showView('home'); return false;">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-label="Elias VERA Logo" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="12" fill="currentColor" style="color: var(--color-primary);"/>
+          <rect x="8" y="10" width="14" height="20" rx="2" fill="white" opacity="0.9"/>
+          <rect x="18" y="10" width="14" height="20" rx="2" fill="white" opacity="0.7"/>
+          <path d="M20 8 L21.5 12.5 L26 12.5 L22.5 15.5 L23.8 20 L20 17.2 L16.2 20 L17.5 15.5 L14 12.5 L18.5 12.5 Z" fill="#F5A623"/>
+        </svg>
+        <div>
+          <div class="logo-text">Elias' VERA Vorbereitung</div>
+          <div class="logo-sub">Klasse 3 • Deutsch & Mathematik</div>
+        </div>
+      </a>
+      <div class="header-actions">
+        <div class="streak-widget" id="streak-widget" title="Lern-Streak: Tage hintereinander geübt">
+          <span class="streak-flame">🔥</span>
+          <span id="streak-count">0</span>
+          <span style="opacity:0.7">Tage</span>
+        </div>
+        <button class="theme-toggle" data-theme-toggle aria-label="Dunkelmodus umschalten">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== HOME VIEW ========== -->
+<main id="home-view">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content slide-up">
+        <div class="hero-greeting">Hallo, Elias! &#x1F44B;</div>
+        <h1>Bereit für die<br><span>VERA Vorbereitung?</span></h1>
+        <p class="hero-desc">Wähle ein Fach, dann eine Kategorie und dein Level – los geht's!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Subject Cards -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Welches Fach heute?</h2>
+      <div class="subject-grid">
+
+        <div class="subject-card deutsch fade-in" onclick="selectSubject('deutsch')" role="button" tabindex="0" aria-label="Deutsch auswählen">
+          <div class="subject-icon deutsch">&#x1F4D6;</div>
+          <h3 class="subject-title">Deutsch</h3>
+          <p class="subject-desc">Lesen, Rechtschreibung und Grammatik.</p>
+          <ul class="subject-topics" role="list">
+            <li><span class="topic-tag">📚 Lesen</span></li>
+            <li><span class="topic-tag">✏️ Rechtschreibung</span></li>
+            <li><span class="topic-tag">🔤 Grammatik</span></li>
+            <li><span class="topic-tag">🌟 Alles Deutsch</span></li>
+          </ul>
+          <div class="subject-levels">
+            <span class="subject-levels-label">Level</span>
+            <span class="level-badge l1-badge">1</span>
+            <span class="level-badge l2-badge">2</span>
+            <span class="level-badge l3-badge">3</span>
+          </div>
+          <button class="subject-btn deutsch">Fach auswählen &rarr;</button>
+        </div>
+
+        <div class="subject-card mathe fade-in" onclick="selectSubject('mathe')" role="button" tabindex="0" aria-label="Mathematik auswählen" style="animation-delay:0.1s;">
+          <div class="subject-icon mathe">&#x1F522;</div>
+          <h3 class="subject-title">Mathematik</h3>
+          <p class="subject-desc">Einmaleins, Multiplizieren, Dividieren, Sachaufgaben und Geometrie.</p>
+          <ul class="subject-topics" role="list">
+            <li><span class="topic-tag">✖️ Einmaleins</span></li>
+            <li><span class="topic-tag">🔟 Multiplizieren</span></li>
+            <li><span class="topic-tag">➗ Dividieren</span></li>
+            <li><span class="topic-tag">🌟 Alles Mathe</span></li>
+          </ul>
+          <div class="subject-levels">
+            <span class="subject-levels-label">Level</span>
+            <span class="level-badge l1-badge">1</span>
+            <span class="level-badge l2-badge">2</span>
+            <span class="level-badge l3-badge">3</span>
+          </div>
+          <button class="subject-btn mathe">Fach auswählen &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Level-Erklärung -->
+  <section class="section" style="background:var(--color-surface); padding-block: clamp(var(--space-10), 6vw, var(--space-16));">
+    <div class="container">
+      <h2 class="section-title">Die drei Level</h2>
+      <p class="section-subtitle">Fang mit Level 1 an und arbeite dich hoch!</p>
+      <div class="steps-grid">
+        <div class="step-card fade-in">
+          <div class="step-number level-num l1-num">1</div>
+          <h3>Level 1</h3>
+          <p><strong>15 Fragen</strong><br>VERA Mindestniveau – die Grundlagen, die jeder kennen sollte.</p>
+        </div>
+        <div class="step-card fade-in" style="animation-delay:0.1s;">
+          <div class="step-number level-num l2-num">2</div>
+          <h3>Level 2</h3>
+          <p><strong>15 Fragen</strong><br>Genau das VERA-Niveau – typische Aufgaben aus dem Test.</p>
+        </div>
+        <div class="step-card fade-in" style="animation-delay:0.2s;">
+          <div class="step-number level-num l3-num">3</div>
+          <h3>Level 3</h3>
+          <p><strong>15 Fragen</strong><br>Etwas schwerer als VERA – für Elias, wenn er alles gemeistert hat!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fortschritt -->
+  <section class="progress-section" id="progress-section">
+    <div class="container">
+      <h2 class="section-title">Elias' Fortschritt</h2>
+      <p class="section-subtitle" id="progress-subtitle">Noch kein Quiz gespielt – leg los!</p>
+      <div id="progress-blocks">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ========== CATEGORY VIEW ========== -->
+<main id="category-view" style="display:none;">
+  <div class="container">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="showView('home')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Zurück
+      </button>
+      <span class="quiz-subject-badge" id="cat-subject-badge">Deutsch</span>
+    </div>
+
+    <div style="padding-block: var(--space-4) var(--space-12);">
+      <h2 class="section-title" id="cat-heading" style="text-align:left; margin-bottom:var(--space-2);">Deutsch – Kategorie wählen</h2>
+      <p class="section-subtitle" style="text-align:left; margin-bottom:var(--space-6);">Was möchtest du heute üben?</p>
+      <div class="category-grid" id="category-grid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ========== LEVEL SELECTION VIEW ========== -->
+<main id="level-view" style="display:none;">
+  <div class="container">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="showView('category')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Zurück
+      </button>
+      <div style="display:flex; gap:var(--space-2); flex-wrap:wrap; align-items:center;">
+        <span class="quiz-subject-badge" id="level-subject-icon">Deutsch</span>
+        <span class="quiz-cat-badge" id="level-cat-badge">Lesen</span>
+      </div>
+    </div>
+
+    <div style="padding-block: var(--space-4) var(--space-12);">
+      <h2 class="section-title" id="level-subject-heading" style="text-align:left; margin-bottom:var(--space-2);">Deutsch – Level wählen</h2>
+      <p class="section-subtitle" style="text-align:left; margin-bottom:var(--space-8);">Welches Level möchtest du heute versuchen?</p>
+
+      <div class="level-select-grid">
+
+        <div class="level-card l1-card fade-in" onclick="startQuiz('level1')" role="button" tabindex="0">
+          <div class="level-card-header">
+            <div class="level-big-num">1</div>
+            <div>
+              <div class="level-card-title">Level 1</div>
+              <div class="level-card-subtitle">VERA Mindestniveau</div>
+            </div>
+          </div>
+          <div class="level-card-info">
+            <span class="level-q-count">15 Fragen</span>
+            <span class="level-star-row">&#x2B50;</span>
+          </div>
+          <p class="level-card-desc">Die wichtigsten Grundlagen – hier startet jeder.</p>
+          <button class="level-start-btn l1-btn">Level 1 starten &rarr;</button>
+        </div>
+
+        <div class="level-card l2-card fade-in" onclick="startQuiz('level2')" role="button" tabindex="0" style="animation-delay:0.1s;">
+          <div class="level-card-header">
+            <div class="level-big-num">2</div>
+            <div>
+              <div class="level-card-title">Level 2</div>
+              <div class="level-card-subtitle">VERA Niveau</div>
+            </div>
+          </div>
+          <div class="level-card-info">
+            <span class="level-q-count">15 Fragen</span>
+            <span class="level-star-row">&#x2B50;&#x2B50;</span>
+          </div>
+          <p class="level-card-desc">Typische VERA-Aufgaben – genau das, was im Test kommt.</p>
+          <button class="level-start-btn l2-btn">Level 2 starten &rarr;</button>
+        </div>
+
+        <div class="level-card l3-card fade-in" onclick="startQuiz('level3')" role="button" tabindex="0" style="animation-delay:0.2s;">
+          <div class="level-card-header">
+            <div class="level-big-num">3</div>
+            <div>
+              <div class="level-card-title">Level 3</div>
+              <div class="level-card-subtitle">Über VERA Niveau</div>
+            </div>
+          </div>
+          <div class="level-card-info">
+            <span class="level-q-count">15 Fragen</span>
+            <span class="level-star-row">&#x2B50;&#x2B50;&#x2B50;</span>
+          </div>
+          <p class="level-card-desc">10-20% schwerer als VERA – für echte Profis!</p>
+          <button class="level-start-btn l3-btn">Level 3 starten &rarr;</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ========== LESE VIEW (Text-Leseseite vor dem Quiz) ========== -->
+<main id="lese-view">
+  <div class="container">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="showView('level')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Level-Auswahl
+      </button>
+      <div style="display:flex; gap:var(--space-2); flex-wrap:wrap; align-items:center;">
+        <span class="quiz-subject-badge deutsch" id="lese-subject-badge">Deutsch</span>
+        <span class="quiz-level-badge" id="lese-level-badge">Level 1</span>
+      </div>
+    </div>
+    <div class="lese-container">
+      <span class="lese-typ-badge" id="lese-typ-badge">Sachtext</span>
+      <h2 class="lese-title" id="lese-title">Titel</h2>
+
+      <!-- Lautlese Toolbar -->
+      <div class="lautlese-toolbar" id="lautlese-toolbar">
+        <button class="lautlese-btn" id="lautlese-play-btn" onclick="lautleseToggle()" aria-label="Text vorlesen">
+          <svg id="lautlese-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="lautlese-pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          <span id="lautlese-btn-label">Vorlesen</span>
+        </button>
+        <button class="lautlese-stop-btn" id="lautlese-stop-btn" onclick="lautleseStop()" aria-label="Stoppen" style="display:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12"/></svg>
+          Stopp
+        </button>
+        <div class="lautlese-voice-info" id="lautlese-voice-info">🔊 Stimme wird geladen…</div>
+      </div>
+
+      <div class="lese-text-box" id="lese-text-box" style="padding:28px clamp(20px,4vw,36px); margin-bottom:24px;">Text wird geladen...</div>
+      <div class="lese-fragen-info">
+        <span>📝</span>
+        <span id="lese-fragen-info-text">Danach kommen <strong>10 Fragen</strong> zu diesem Text.</span>
+      </div>
+      <button class="lese-start-btn" onclick="beginLesenQuiz()">
+        Weiter zu den Fragen &rarr;
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- ========== QUIZ VIEW ========== -->
+<main id="quiz-view" style="display:none;">
+  <div class="container">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="showView('level')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Level-Auswahl
+      </button>
+      <div style="display:flex; gap:var(--space-2); flex-wrap:wrap; align-items:center;">
+        <span class="quiz-subject-badge" id="quiz-subject-badge">Deutsch</span>
+        <span class="quiz-level-badge" id="quiz-level-badge">Level 1</span>
+      </div>
+      <div class="quiz-meta">
+        <span id="quiz-counter">Frage 1 / 10</span>
+      </div>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-label">
+        <span id="progress-text">Fortschritt</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="lesen-split" id="lesen-split">
+      <!-- Left panel: text (only visible in lesen-mode) -->
+      <div class="lesen-text-panel" id="lesen-text-panel">
+        <div class="lesen-text-panel-title" id="lesen-panel-title"></div>
+        <div class="lesen-text-panel-typ" id="lesen-panel-typ"></div>
+        <div class="lesen-text-panel-body" id="lesen-panel-body"></div>
+      </div>
+      <!-- Right panel (or full-width for non-Lesen): question card -->
+      <div class="lesen-question-panel" id="lesen-question-panel">
+        <div class="question-card fade-in" id="question-card">
+          <div class="question-category" id="question-category">Kategorie</div>
+          <div class="question-context" id="question-context"></div>
+          <p class="question-text" id="question-text">Lade...</p>
+          <div class="answers-grid" id="answers-grid"></div>
+          <div class="feedback-box" id="feedback-box" style="display:none;">
+            <span id="feedback-icon"></span>
+            <span id="feedback-text"></span>
+          </div>
+        </div>
+
+        <div class="quiz-actions">
+          <button class="btn-primary" id="next-btn" onclick="nextQuestion()" disabled>Weiter</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ========== RESULT VIEW ========== -->
+<main id="result-view" style="display:none;">
+  <div class="container">
+    <div class="section" style="min-height:60vh; display:flex; align-items:center;">
+      <div class="result-card fade-in" style="width:100%">
+        <span class="result-emoji" id="result-emoji">&#x1F389;</span>
+        <div class="result-level-info" id="result-level-info">Deutsch – Level 1</div>
+        <h2 class="result-title" id="result-title">Super gemacht!</h2>
+        <p class="result-message" id="result-message">Du hast das Quiz abgeschlossen.</p>
+        <div class="result-highscore-row" id="result-highscore-row">
+          <!-- filled by JS -->
+        </div>
+        <div class="result-score-circle" id="result-score-circle">
+          <span class="result-score-num" id="result-score-num">8/10</span>
+          <span class="result-score-label">Punkte</span>
+        </div>
+        <div class="result-details">
+          <div class="result-stat">
+            <div class="result-stat-num correct" id="result-correct">8</div>
+            <div class="result-stat-label">&#x2705; Richtig</div>
+          </div>
+          <div class="result-stat">
+            <div class="result-stat-num wrong" id="result-wrong">2</div>
+            <div class="result-stat-label">&#x274C; Falsch</div>
+          </div>
+        </div>
+        <div class="result-badges-section" id="result-badges-section">
+          <div class="result-badges-title">Deine Abzeichen</div>
+          <div class="badges-grid" id="result-badges-grid">
+            <!-- filled by JS -->
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="btn-primary" onclick="restartSameQuiz()">&#x1F504; Nochmal üben</button>
+          <button class="btn-secondary" onclick="showView('level')">&#x1F3AF; Level wechseln</button>
+          <button class="btn-secondary" onclick="showView('category')">&#x1F4DA; Kategorie wechseln</button>
+          <button class="btn-secondary" onclick="showView('home')">&#x1F3E0; Fach wechseln</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Elias' VERA Vorbereitung</div>
+      <p class="footer-credit">
+        <a href="https://www.perplexity.ai/computer" target="_blank" rel="noopener noreferrer">Created with Perplexity Computer</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Dark mode toggle
+(function(){
+  var t = document.querySelector('[data-theme-toggle]');
+  var r = document.documentElement;
+  var d = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+  r.setAttribute('data-theme', d);
+  if (t) t.addEventListener('click', function() {
+    d = d === 'dark' ? 'light' : 'dark';
+    r.setAttribute('data-theme', d);
+    t.innerHTML = d === 'dark'
+      ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+      : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  });
+})();
+</script>
+
+<!-- Load Quiz Data -->
+<script src="quizdata.js"></script>
+<script src="lesetexte.js"></script>
+<script src="gamification.js"></script>
+<script src="lautlese.js"></script>
+
+<script>
+// ==============================
+// APP LOGIC
+// ==============================
+
+var currentSubject = null;
+var currentCategory = null;
+var currentLevel = null;
+var currentQuestionIndex = 0;
+var score = 0;
+var answeredCorrectly = 0;
+var answeredWrong = 0;
+var shuffledQuestions = [];
+var answered = false;
+
+// Lesen-mode state
+var lesenSelectedTexts = [];
+var currentLesenTextIndex = 0;
+
+var levelConfig = {
+  level1: { questions: 15, label: 'Level 1', desc: 'VERA Mindestniveau' },
+  level2: { questions: 15, label: 'Level 2', desc: 'VERA Niveau' },
+  level3: { questions: 15, label: 'Level 3', desc: 'Über VERA Niveau' }
+};
+
+// Map category id to quizData key
+var categoryDataMap = {
+  deutsch: {
+    lesen:          'deutsch_lesen',
+    rechtschreibung:'deutsch_rechtschreibung',
+    grammatik:      'deutsch_grammatik',
+    __all__:        ['deutsch_lesen','deutsch_rechtschreibung','deutsch_grammatik']
+  },
+  mathe: {
+    einmaleins:     'mathe_einmaleins',
+    multiplizieren: 'mathe_multiplizieren',
+    dividieren:     'mathe_dividieren',
+    gemischt:       'mathe_gemischt',
+    sachaufgaben:   'mathe_sachaufgaben',
+    geometrie:      'mathe_geometrie',
+    __all__:        ['mathe_einmaleins','mathe_multiplizieren','mathe_dividieren','mathe_gemischt','mathe_sachaufgaben','mathe_geometrie']
+  }
+};
+
+function showView(view) {
+  ['home','category','level','lese','quiz','result'].forEach(function(v) {
+    document.getElementById(v + '-view').style.display = 'none';
+  });
+  document.getElementById(view + '-view').style.display = 'block';
+  document.body.className = 'view-' + view;
+  // Stop lautlese when leaving lese-view
+  if (view !== 'lese' && window.lautleseOnLeave) lautleseOnLeave();
+  // Add lesen-mode class to body when in quiz for Lesen category
+  if (view === 'quiz' && currentCategory === 'lesen') {
+    document.body.classList.add('lesen-mode');
+  } else {
+    document.body.classList.remove('lesen-mode');
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectSubject(subject) {
+  currentSubject = subject;
+  var badge = document.getElementById('cat-subject-badge');
+  var heading = document.getElementById('cat-heading');
+  var isDE = subject === 'deutsch';
+
+  badge.textContent = isDE ? 'Deutsch' : 'Mathematik';
+  badge.className = 'quiz-subject-badge ' + subject;
+  heading.textContent = (isDE ? 'Deutsch' : 'Mathematik') + ' – Kategorie wählen';
+
+  // Build category cards
+  var grid = document.getElementById('category-grid');
+  grid.innerHTML = '';
+  var cats = quizCategories[subject].categories;
+  cats.forEach(function(cat) {
+    var card = document.createElement('div');
+    var subjectClass = subject === 'deutsch' ? 'deutsch-cat' : 'mathe-cat';
+    var allClass = cat.isAll ? ' all-card' : '';
+    card.className = 'category-card ' + subjectClass + allClass + ' fade-in';
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-label', cat.title + ' auswählen');
+    card.innerHTML =
+      '<span class="cat-icon">' + cat.icon + '</span>' +
+      '<div class="cat-title">' + cat.title + '</div>' +
+      '<div class="cat-desc">' + cat.desc + '</div>' +
+      '<div class="cat-tags">' +
+        cat.tags.map(function(t){ return '<span class="cat-tag">' + t + '</span>'; }).join('') +
+      '</div>';
+    card.addEventListener('click', function(){ selectCategory(cat.id, cat.title, cat.icon); });
+    card.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectCategory(cat.id, cat.title, cat.icon); }
+    });
+    grid.appendChild(card);
+  });
+
+  showView('category');
+}
+
+function selectCategory(catId, catTitle, catIcon) {
+  currentCategory = catId;
+
+  var subBadge = document.getElementById('level-subject-icon');
+  var catBadge = document.getElementById('level-cat-badge');
+  var heading = document.getElementById('level-subject-heading');
+
+  subBadge.textContent = currentSubject === 'deutsch' ? 'Deutsch' : 'Mathematik';
+  subBadge.className = 'quiz-subject-badge ' + currentSubject;
+  catBadge.textContent = catIcon + ' ' + catTitle;
+  heading.textContent = catTitle + ' – Level wählen';
+
+  showView('level');
+}
+
+function startQuiz(level) {
+  currentLevel = level;
+  currentQuestionIndex = 0;
+  score = 0;
+  answeredCorrectly = 0;
+  answeredWrong = 0;
+  answered = false;
+  currentLesenTextIndex = 0;
+
+  var cfg = levelConfig[level];
+
+  if (currentCategory === 'lesen') {
+    // ---- LESEN MODE: use lesetexte.js ----
+    // Get all texts for this level, shuffle them
+    var textsForLevel = lesetexte.filter(function(t) { return t.level === level; });
+    textsForLevel = shuffleArray(textsForLevel);
+    lesenSelectedTexts = textsForLevel;
+
+    // We'll cycle through texts, collecting enough questions
+    var allQuestions = [];
+    for (var ti = 0; ti < textsForLevel.length; ti++) {
+      var txt = textsForLevel[ti];
+      var qs = txt.fragen.map(function(f, fi) {
+        return {
+          question: f.frage,
+          options: f.options,
+          correct: f.correct,
+          explanation: f.erklaerung,
+          category: 'Lesen',
+          _textId: txt.id,
+          _textIndex: ti
+        };
+      });
+      allQuestions = allQuestions.concat(qs);
+    }
+    // Shuffle within-text order is preserved (questions stay with their text),
+    // but we shuffle all and slice to the needed count
+    shuffledQuestions = shuffleArray(allQuestions).slice(0, cfg.questions);
+
+    // Populate lese-view for first text
+    var firstTextId = shuffledQuestions.length > 0 ? shuffledQuestions[0]._textId : null;
+    var firstText = firstTextId ? lesetexte.find(function(t) { return t.id === firstTextId; }) : textsForLevel[0];
+    if (!firstText && textsForLevel.length > 0) firstText = textsForLevel[0];
+
+    if (firstText) {
+      document.getElementById('lese-typ-badge').textContent = firstText.typ;
+      document.getElementById('lese-title').textContent = firstText.title;
+      document.getElementById('lese-text-box').textContent = firstText.text;
+    if (window.lautleseLoadText) lautleseLoadText(firstText.text);
+    }
+
+    var cfg2 = levelConfig[level];
+    var infoEl = document.getElementById('lese-fragen-info-text');
+    var qCount = Math.min(cfg2.questions, shuffledQuestions.length);
+    infoEl.innerHTML = 'Danach kommen <strong>' + qCount + ' Fragen</strong> zu diesem Text. Der Text bleibt beim Lösen sichtbar.';
+
+    var lbadge = document.getElementById('lese-subject-badge');
+    lbadge.textContent = 'Deutsch';
+    lbadge.className = 'quiz-subject-badge deutsch';
+    document.getElementById('lese-level-badge').textContent = cfg2.label + ' – ' + cfg2.desc;
+
+    // Fill the quiz side-panel with same text
+    if (firstText) {
+      document.getElementById('lesen-panel-title').textContent = firstText.title;
+      document.getElementById('lesen-panel-typ').textContent = firstText.typ;
+      document.getElementById('lesen-panel-body').textContent = firstText.text;
+    }
+
+    var badge = document.getElementById('quiz-subject-badge');
+    var levelBadge = document.getElementById('quiz-level-badge');
+    badge.textContent = 'Deutsch';
+    badge.className = 'quiz-subject-badge deutsch';
+    levelBadge.textContent = cfg2.label + ' – ' + cfg2.desc;
+
+    showView('lese');
+    return;
+  }
+
+  // ---- NORMAL MODE: use quizdata.js ----
+  var allQuestions = [];
+  var mapping = categoryDataMap[currentSubject][currentCategory];
+  if (Array.isArray(mapping)) {
+    mapping.forEach(function(key) {
+      var qs = quizData[key] && quizData[key][level] ? quizData[key][level] : [];
+      allQuestions = allQuestions.concat(qs);
+    });
+  } else {
+    allQuestions = quizData[mapping] && quizData[mapping][level] ? quizData[mapping][level] : [];
+  }
+
+  shuffledQuestions = shuffleArray(allQuestions).slice(0, cfg.questions);
+
+  var cats = quizCategories[currentSubject].categories;
+  var catObj = null;
+  for (var i = 0; i < cats.length; i++) {
+    if (cats[i].id === currentCategory) { catObj = cats[i]; break; }
+  }
+
+  var badge = document.getElementById('quiz-subject-badge');
+  var levelBadge = document.getElementById('quiz-level-badge');
+  badge.textContent = currentSubject === 'deutsch' ? 'Deutsch' : 'Mathematik';
+  badge.className = 'quiz-subject-badge ' + currentSubject;
+  levelBadge.textContent = cfg.label + ' – ' + cfg.desc;
+
+  showView('quiz');
+  renderQuestion();
+}
+
+function beginLesenQuiz() {
+  // Called when Elias clicks "Weiter zu den Fragen"
+  showView('quiz');
+  renderQuestion();
+}
+
+function restartSameQuiz() { startQuiz(currentLevel); }
+
+function renderQuestion() {
+  answered = false;
+  var q = shuffledQuestions[currentQuestionIndex];
+  var total = shuffledQuestions.length;
+
+  document.getElementById('quiz-counter').textContent = 'Frage ' + (currentQuestionIndex + 1) + ' / ' + total;
+  var pct = Math.round((currentQuestionIndex / total) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-percent').textContent = pct + '%';
+  document.getElementById('progress-text').textContent = currentQuestionIndex + ' von ' + total + ' beantwortet';
+  document.querySelector('.progress-bar').setAttribute('aria-valuenow', pct);
+
+  document.getElementById('question-category').textContent = q.category;
+  document.getElementById('question-text').textContent = q.question;
+
+  // Lesen mode: update side-panel if text changed
+  if (currentCategory === 'lesen' && q._textId) {
+    var sideText = lesetexte.find(function(t) { return t.id === q._textId; });
+    if (sideText) {
+      document.getElementById('lesen-panel-title').textContent = sideText.title;
+      document.getElementById('lesen-panel-typ').textContent = sideText.typ;
+      document.getElementById('lesen-panel-body').textContent = sideText.text;
+    }
+  }
+
+  // Context (legacy: small snippet shown above question, hidden in lesen-mode)
+  var ctx = document.getElementById('question-context');
+  if (q.context && currentCategory !== 'lesen') {
+    ctx.textContent = q.context;
+    ctx.classList.add('visible');
+  } else {
+    ctx.textContent = '';
+    ctx.classList.remove('visible');
+  }
+
+  var fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  fb.style.display = 'none';
+
+  var grid = document.getElementById('answers-grid');
+  grid.innerHTML = '';
+  var opts = shuffleArray(q.options.map(function(o, i) { return { text: o, idx: i }; }));
+  opts.forEach(function(opt) {
+    var btn = document.createElement('button');
+    btn.className = 'answer-btn';
+    btn.textContent = opt.text;
+    btn.dataset.originalIndex = opt.idx;
+    btn.addEventListener('click', function() { selectAnswer(btn, q); });
+    grid.appendChild(btn);
+  });
+
+  var nextBtn = document.getElementById('next-btn');
+  nextBtn.disabled = true;
+  nextBtn.innerHTML = currentQuestionIndex === shuffledQuestions.length - 1 ? 'Ergebnis sehen &#x1F389;' : 'Weiter &#x2192;';
+
+  var card = document.getElementById('question-card');
+  card.classList.remove('fade-in');
+  void card.offsetWidth;
+  card.classList.add('fade-in');
+}
+
+function selectAnswer(clickedBtn, q) {
+  if (answered) return;
+  answered = true;
+  var sel = parseInt(clickedBtn.dataset.originalIndex);
+  var ok = sel === q.correct;
+
+  document.querySelectorAll('.answer-btn').forEach(function(btn) {
+    btn.disabled = true;
+    if (parseInt(btn.dataset.originalIndex) === q.correct) btn.classList.add('correct');
+    else if (btn === clickedBtn && !ok) btn.classList.add('wrong');
+  });
+
+  var fb = document.getElementById('feedback-box');
+  fb.style.display = 'flex';
+  if (ok) {
+    score++; answeredCorrectly++;
+    fb.className = 'feedback-box correct-fb show';
+    document.getElementById('feedback-icon').textContent = 'Richtig!';
+  } else {
+    answeredWrong++;
+    fb.className = 'feedback-box wrong-fb show';
+    document.getElementById('feedback-icon').textContent = 'Leider falsch.';
+  }
+  document.getElementById('feedback-text').textContent = q.explanation;
+  document.getElementById('next-btn').disabled = false;
+}
+
+function nextQuestion() {
+  currentQuestionIndex++;
+  if (currentQuestionIndex >= shuffledQuestions.length) showResults();
+  else renderQuestion();
+}
+
+function showResults() {
+  var total = shuffledQuestions.length;
+  var pct = Math.round((score / total) * 100);
+
+  // Find category title for result display
+  var cats = quizCategories[currentSubject].categories;
+  var catObj = null;
+  for (var i = 0; i < cats.length; i++) {
+    if (cats[i].id === currentCategory) { catObj = cats[i]; break; }
+  }
+  var catLabel = catObj ? catObj.title : '';
+
+  document.getElementById('result-score-num').textContent = score + '/' + total;
+  document.getElementById('result-correct').textContent = answeredCorrectly;
+  document.getElementById('result-wrong').textContent = answeredWrong;
+
+  var emoji, title, msg;
+  if (pct === 100)      { emoji = '\uD83C\uDFC6'; title = 'Perfekt, Elias!'; msg = 'Wow – 100%! Alle Fragen richtig. Absolut beeindruckend!'; }
+  else if (pct >= 90)   { emoji = '\uD83C\uDF1F'; title = 'Fantastisch, Elias!'; msg = 'Fast perfekt – du weißt schon ganz viel. Noch ein bisschen und du rockst VERA!'; }
+  else if (pct >= 75)   { emoji = '\uD83D\uDE04'; title = 'Sehr gut, Elias!'; msg = 'Das hast du prima gemacht! Mit noch etwas Üben bist du vollends VERA-bereit!'; }
+  else if (pct >= 60)   { emoji = '\uD83D\uDCAA'; title = 'Gut gemacht, Elias!'; msg = 'Du machst Fortschritte! Schau dir die falschen Antworten nochmal an – du wirst immer besser!'; }
+  else if (pct >= 40)   { emoji = '\uD83D\uDCDA'; title = 'Weiter so, Elias!'; msg = 'Kein Stress – Üben macht den Meister! Versuch es nochmal, das klappt!'; }
+  else                  { emoji = '\uD83E\uDD14'; title = 'Nochmal versuchen, Elias!'; msg = 'Das war ein hartes Quiz. Schau dir die Erklärungen an und beim nächsten Versuch wird es besser!'; }
+
+  if (currentLevel === 'level3' && pct >= 70) msg += ' Und das auf Level 3 – weit über VERA-Niveau. Super, Elias!';
+  if (currentLevel === 'level1' && pct === 100) msg += ' Level 1 gemeistert – Zeit für Level 2!';
+
+  document.getElementById('result-emoji').textContent = emoji;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-message').textContent = msg;
+
+  var cfg = levelConfig[currentLevel];
+  var subjectLabel = currentSubject === 'deutsch' ? 'Deutsch' : 'Mathematik';
+  document.getElementById('result-level-info').textContent = subjectLabel + ' · ' + catLabel + ' · ' + cfg.label;
+
+  var circle = document.getElementById('result-score-circle');
+  var sn = document.getElementById('result-score-num');
+  if (pct >= 75)      { circle.style.borderColor = 'var(--color-success)'; sn.style.color = 'var(--color-success)'; }
+  else if (pct >= 50) { circle.style.borderColor = 'var(--color-accent)';  sn.style.color = 'var(--color-accent)'; }
+  else                { circle.style.borderColor = 'var(--color-primary)'; sn.style.color = 'var(--color-primary)'; }
+
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-percent').textContent = '100%';
+
+  // ---- GAMIFICATION ----
+  // 1. Save mastery
+  gami.saveMastery(currentSubject, currentCategory, currentLevel, pct);
+
+  // 2. Save & display highscore
+  var hsResult = gami.saveHighscore(currentSubject, currentCategory, currentLevel, score, total);
+  renderHighscoreRow(hsResult, pct);
+
+  // 3. Update streak
+  gami.updateStreak();
+  renderStreakWidget();
+
+  // 4. Check badges (also increments quiz count)
+  var newBadges = gami.checkBadges(currentSubject, currentCategory, currentLevel, pct, score, total);
+
+  // 5. Confetti on 100%
+  if (pct === 100) {
+    setTimeout(function() { gami.launchConfetti(); }, 300);
+  }
+
+  // 6. Render all badges
+  renderBadgesGrid();
+
+  showView('result');
+
+  // 7. Show badge popup (queue them if multiple)
+  if (newBadges.length > 0) {
+    setTimeout(function() { showBadgePopupQueue(newBadges, 0); }, 800);
+  }
+
+  // 8. Update home progress (for when user goes back)
+  renderHomeProgress();
+}
+
+// ---- Gamification UI helpers ----
+
+function renderHighscoreRow(hsResult, pct) {
+  var row = document.getElementById('result-highscore-row');
+  if (!row) return;
+  var prev = hsResult.prev;
+  var isNew = hsResult.isNew;
+
+  if (!prev && !isNew) { row.innerHTML = ''; return; }
+
+  if (isNew && prev) {
+    // Beaten previous record
+    row.innerHTML =
+      '<span class="result-hs-badge new-record">🏅 Neue Bestleistung! ' + pct + '%</span>' +
+      '<span class="result-hs-badge prev-record">Vorher: ' + prev.pct + '%</span>';
+  } else if (isNew && !prev) {
+    // First time
+    row.innerHTML = '<span class="result-hs-badge new-record">🏅 Erster Versuch!</span>';
+  } else {
+    // Not a new record
+    row.innerHTML = '<span class="result-hs-badge prev-record">🏅 Bestleistung: ' + prev.pct + '%</span>';
+  }
+}
+
+function renderBadgesGrid() {
+  var grid = document.getElementById('result-badges-grid');
+  if (!grid) return;
+  var unlockedMap = gami.getBadges();
+  var chips = gami.BADGES.map(function(b) {
+    var has = !!unlockedMap[b.id];
+    return '<span class="badge-chip' + (has ? ' unlocked' : '') + '" title="' + b.desc + '">' +
+      b.icon + ' ' + b.name +
+      '</span>';
+  });
+  grid.innerHTML = chips.join('');
+}
+
+function renderStreakWidget() {
+  var s = gami.getStreak();
+  var el = document.getElementById('streak-count');
+  if (el) el.textContent = s.count || 0;
+  var w = document.getElementById('streak-widget');
+  if (w) {
+    if (!s.count || s.count === 0) w.classList.add('streak-zero');
+    else w.classList.remove('streak-zero');
+    w.title = s.count + ' Tag' + (s.count === 1 ? '' : 'e') + ' hintereinander geübt!';
+  }
+}
+
+function renderHomeProgress() {
+  var container = document.getElementById('progress-blocks');
+  var subtitle = document.getElementById('progress-subtitle');
+  if (!container) return;
+
+  var subjects = [
+    { id: 'deutsch', label: 'Deutsch', icon: '📖', color: 'var(--color-deutsch)' },
+    { id: 'mathe',   label: 'Mathematik', icon: '🔢', color: 'var(--color-mathe)' }
+  ];
+  var levels = [
+    { id: 'level1', label: 'Level 1', fillClass: 'l1-fill' },
+    { id: 'level2', label: 'Level 2', fillClass: 'l2-fill' },
+    { id: 'level3', label: 'Level 3', fillClass: 'l3-fill' }
+  ];
+
+  var totalQuizzes = gami.getQuizCount();
+  var anyProgress = totalQuizzes > 0;
+
+  if (!anyProgress) {
+    if (subtitle) subtitle.textContent = 'Noch kein Quiz gespielt – leg los!';
+    container.innerHTML = '<p class="progress-empty-hint">Spiel dein erstes Quiz und dein Fortschritt erscheint hier! 🚀</p>';
+    return;
+  }
+
+  if (subtitle) subtitle.textContent = 'Insgesamt ' + totalQuizzes + ' Quiz' + (totalQuizzes === 1 ? '' : 'ze') + ' gespielt.';
+
+  var html = '';
+  subjects.forEach(function(sub) {
+    var prog = gami.getSubjectProgress(sub.id);
+    html += '<div class="progress-subject-block">';
+    html += '<div class="progress-subject-title" style="color:' + sub.color + '">' + sub.icon + ' ' + sub.label + '</div>';
+    html += '<div class="progress-levels-row">';
+    levels.forEach(function(lv) {
+      var p = prog[lv.id];
+      var frac = p.mastered + '/' + p.total;
+      var pct = Math.round((p.mastered / p.total) * 100);
+      var allMastered = p.mastered === p.total;
+      html += '<div class="progress-level-item">';
+      html += '<div class="progress-level-label">' + lv.label + '</div>';
+      html += '<div class="progress-mini-bar-bg"><div class="progress-mini-bar-fill ' + lv.fillClass + '" style="width:' + pct + '%"></div></div>';
+      html += '<div class="progress-level-frac">' + frac + ' Kategorien</div>';
+      if (allMastered) html += '<div class="progress-mastered-tag">✅ Gemeistert</div>';
+      html += '</div>';
+    });
+    html += '</div></div>';
+  });
+  container.innerHTML = html;
+}
+
+var _badgePopupQueue = [];
+var _badgePopupOpen = false;
+
+function showBadgePopupQueue(badges, idx) {
+  if (idx >= badges.length) return;
+  var badge = badges[idx];
+  document.getElementById('badge-popup-icon').textContent = badge.icon;
+  document.getElementById('badge-popup-name').textContent = badge.name;
+  document.getElementById('badge-popup-desc').textContent = badge.desc;
+  _badgePopupQueue = badges;
+  _badgePopupOpen = idx;
+  document.getElementById('badge-popup-overlay').style.display = 'flex';
+}
+
+function closeBadgePopup(e) {
+  if (e && e.target !== document.getElementById('badge-popup-overlay')) return;
+  closeBadgePopupBtn();
+}
+
+function closeBadgePopupBtn() {
+  document.getElementById('badge-popup-overlay').style.display = 'none';
+  var next = _badgePopupOpen + 1;
+  if (next < _badgePopupQueue.length) {
+    setTimeout(function() { showBadgePopupQueue(_badgePopupQueue, next); }, 300);
+  }
+}
+
+window.closeBadgePopup = closeBadgePopup;
+window.closeBadgePopupBtn = closeBadgePopupBtn;
+
+function shuffleArray(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+// Keyboard nav + init gamification
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.subject-card, .level-card').forEach(function(card) {
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+    });
+  });
+  // Init gamification widgets
+  if (window.gami) {
+    renderStreakWidget();
+    renderHomeProgress();
+  }
+});
+
+window.startQuiz = startQuiz;
+window.nextQuestion = nextQuestion;
+window.showView = showView;
+window.restartSameQuiz = restartSameQuiz;
+window.selectSubject = selectSubject;
+window.selectCategory = selectCategory;
+window.beginLesenQuiz = beginLesenQuiz;
+
+// Service Worker (PWA / Offline-Support)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
+  });
+}
+</script>
+
+
+<!-- Badge Unlock Popup (injected by JS when needed) -->
+<div class="badge-popup-overlay" id="badge-popup-overlay" style="display:none;" onclick="closeBadgePopup(event)">
+  <div class="badge-popup" id="badge-popup-inner">
+    <span class="badge-popup-icon" id="badge-popup-icon">🏆</span>
+    <div class="badge-popup-title">Abzeichen freigeschaltet!</div>
+    <div class="badge-popup-name" id="badge-popup-name">Perfektionist</div>
+    <div class="badge-popup-desc" id="badge-popup-desc">Du hast 100% in einem Quiz erreicht!</div>
+    <button class="badge-popup-close" onclick="closeBadgePopupBtn()">Super! Weiter &rarr;</button>
+  </div>
+</div>
+
+</body>
+</html>
